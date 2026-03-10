@@ -1,0 +1,22 @@
+﻿@model List<Zapatilla>
+
+<h1>Zapatillas</h1>
+
+<div class="row">
+    @foreach(Zapatilla zapatilla in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">@zapatilla.Nombre</h5>
+                    <p class="card-text">@zapatilla.Descripcion</p>
+                    <p class="card-text"><strong>Precio: @zapatilla.Precio €</strong></p>
+                </div>
+                <div class="card-footer">
+                    <a asp-controller="Zapatillas" asp-action="Details" asp-route-idzapatilla="@zapatilla.IdProducto" class="btn btn-info">Ver Detalles</a>
+                    <a asp-controller="Zapatillas" asp-action="DetailsAjax" asp-route-idzapatilla="@zapatilla.IdProducto" class="btn btn-warning">Ver Detalles Ajax</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

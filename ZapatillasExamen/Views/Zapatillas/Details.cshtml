@@ -1,0 +1,48 @@
+﻿@model ImagenZapatillaModel
+
+@{
+    int primero = 1;
+    int anterior = (int)ViewData["ANTERIOR"];
+    int siguiente = (int)ViewData["SIGUIENTE"];
+    int ultimo = (int)ViewData["ULTIMO"];
+    int posicion = (int)ViewData["POSICION"];
+}
+
+<h1>Detalles de la zapatilla</h1>
+
+<ul class="list-group mb-4">
+    <li class="list-group-item list-group-item-danger">Id Producto: @Model.Zapatilla.IdProducto</li>
+    <li class="list-group-item list-group-item-info">Nombre: @Model.Zapatilla.Nombre</li>
+    <li class="list-group-item list-group-item-info">Descripción: @Model.Zapatilla.Descripcion</li>
+</ul>
+
+<hr />
+<h3>Imagen @posicion de @ultimo</h3>
+<ul class="list-group list-group-horizontal mb-3">
+    <li class="list-group-item">
+        <a asp-controller="Zapatillas"
+           asp-action="Details"
+           asp-route-posicion="@primero"
+           asp-route-idzapatilla="@Model.Zapatilla.IdProducto">Primero</a>
+    </li>
+    <li class="list-group-item">
+        <a asp-controller="Zapatillas"
+           asp-action="Details"
+           asp-route-posicion="@anterior"
+           asp-route-idzapatilla="@Model.Zapatilla.IdProducto">Anterior</a>
+    </li>
+    <li class="list-group-item">
+        <a asp-controller="Zapatillas"
+           asp-action="Details"
+           asp-route-posicion="@siguiente"
+           asp-route-idzapatilla="@Model.Zapatilla.IdProducto">Siguiente</a>
+    </li>
+    <li class="list-group-item">
+        <a asp-controller="Zapatillas"
+           asp-action="Details"
+           asp-route-posicion="@ultimo"
+           asp-route-idzapatilla="@Model.Zapatilla.IdProducto">Último</a>
+    </li>
+</ul>
+<hr />
+<img src="@Model.Imagen.Imagen" style="width: 400px; height:auto;" />

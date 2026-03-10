@@ -1,0 +1,56 @@
+﻿@model ImagenZapatillaModel
+
+@{
+    int primero = 1;
+    int anterior = (int)ViewData["ANTERIOR"];
+    int siguiente = (int)ViewData["SIGUIENTE"];
+    int ultimo = (int)ViewData["ULTIMO"];
+    int posicion = (int)ViewData["POSICION"];
+}
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            $("#contenedorImagen").load("/Zapatillas/_ZapatillasDetails?idzapatilla=" + @Model.Zapatilla.IdProducto + "&posicion=" + @primero);
+            $("#botonPrimero").click(function() {
+                $("#contenedorImagen").load("/Zapatillas/_ZapatillasDetails?idzapatilla=" + @Model.Zapatilla.IdProducto + "&posicion=" + @primero);
+            });
+            $("#botonAnterior").click(function() {
+                $("#contenedorImagen").load("/Zapatillas/_ZapatillasDetails?idzapatilla=" + @Model.Zapatilla.IdProducto + "&posicion=" + @anterior);
+            });
+            $("#botonSiguiente").click(function() {
+                $("#contenedorImagen").load("/Zapatillas/_ZapatillasDetails?idzapatilla=" + @Model.Zapatilla.IdProducto + "&posicion=" + @siguiente);
+            });
+            $("#botonUltimo").click(function() {
+                $("#contenedorImagen").load("/Zapatillas/_ZapatillasDetails?idzapatilla=" + @Model.Zapatilla.IdProducto + "&posicion=" + @ultimo);
+            });
+        });
+    </script>
+}
+
+<h1>Detalles de la zapatilla</h1>
+
+<ul class="list-group mb-4">
+    <li class="list-group-item list-group-item-danger">Id Producto: @Model.Zapatilla.IdProducto</li>
+    <li class="list-group-item list-group-item-info">Nombre: @Model.Zapatilla.Nombre</li>
+    <li class="list-group-item list-group-item-info">Descripción: @Model.Zapatilla.Descripcion</li>
+</ul>
+
+<hr />
+<h3>Imagen @posicion de @ultimo</h3>
+<ul class="list-group list-group-horizontal mb-3">
+    <li class="list-group-item">
+        <button id="botonPrimero">Primero</button>
+    </li>
+    <li class="list-group-item">
+        <button id="botonAnterior">Anterior</button>
+    </li>
+    <li class="list-group-item">
+        <button id="botonSiguiente">Siguiente</button>
+    </li>
+    <li class="list-group-item">
+        <button id="botonUltimo">Ultimo</button>
+    </li>
+</ul>
+<hr />
+<div id="contenedorImagen"></div>
